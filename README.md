@@ -1,181 +1,86 @@
-# Watermelon Lab — Digital Menu System
+<div align="center">
 
-A production-ready bilingual (English / Arabic) digital menu for **Watermelon Lab**, built with pure PHP 8+, MySQL, HTML/CSS/JS. Mobile-first, Instagram-worthy UI with a cozy watermelon café aesthetic — no item photos required.
+# CU Cafe — Digital Menu
+
+**A bilingual (English / Arabic) QR digital menu for CU Cafe, with instant search and a full admin dashboard.**
+
+[![Live site](https://img.shields.io/badge/live-cumenu.com-2E7D32?style=flat-square)](https://cumenu.com)
+![PHP](https://img.shields.io/badge/PHP-8.0+-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![RTL](https://img.shields.io/badge/RTL-Arabic%20ready-555?style=flat-square)
+
+</div>
 
 ---
+
+## Overview
+
+Guests scan a QR code, choose their language and browse the menu on their phone. Staff update categories, items, prices and branding from a secure admin panel — changes appear instantly, no reprinting needed.
 
 ## Features
 
-- Beautiful welcome language screen (EN / AR)
-- Session + localStorage language preference
-- Full RTL support for Arabic
-- Category pills, instant AJAX search & filtering
-- Premium typography-led menu cards (no images)
-- Soft animations & micro-interactions
-- Admin dashboard with secure login
-- Category & menu item CRUD
-- Cafe settings (name, logo, colors, WhatsApp, socials, welcome text)
-- Prepared statements, CSRF protection, XSS escaping
+**Guest menu**
+- Welcome screen with English / Arabic choice (remembered per device)
+- Full RTL layout for Arabic
+- Category pills with instant AJAX search and filtering
+- Clean, typography-led menu cards with subtle animations
+- Mobile-first, fast on any phone
 
----
+**Admin dashboard** (`/admin`)
+- Secure login with CSRF protection
+- Category and menu item management
+- Cafe settings: name, logo, colours, WhatsApp, social links, welcome text
 
-## Folder Structure
+**Built safely**
+- Prepared statements, CSRF tokens and output escaping throughout
+- Object-oriented models and a small core layer
 
-```
-menu_cu/
-├── admin/                 # Admin panel pages
-│   ├── includes/          # Admin layout partials
-│   ├── login.php
-│   ├── logout.php
-│   ├── index.php          # Dashboard
-│   ├── categories.php
-│   ├── items.php
-│   └── settings.php
-├── api/                   # AJAX endpoints
-│   ├── items.php
-│   └── language.php
-├── assets/
-│   ├── css/               # Public + admin styles
-│   ├── js/                # Public + admin scripts
-│   └── img/               # Default logo SVG
-├── config/                # App & DB configuration
-├── core/                  # Bootstrap, Database, helpers
-├── database/
-│   └── watermelon_lab.sql # phpMyAdmin import file
-├── includes/              # Reserved for shared views
-├── lang/                  # UI translations (en.php, ar.php)
-├── models/                # OOP data models
-├── uploads/               # Admin-uploaded logos
-├── index.php              # Language welcome screen
-├── menu.php               # Public digital menu
-└── README.md
+## Tech stack
+
+| Layer | Technology |
+|-------|------------|
+| Backend | PHP 8 (OOP, PDO) |
+| Database | MySQL / MariaDB |
+| Frontend | HTML, CSS, vanilla JavaScript (AJAX) |
+| Hosting | Hostinger |
+
+## Getting started
+
+```bash
+git clone https://github.com/BreenAhmed/cu-cafe-menu.git
+cd cu-cafe-menu
 ```
 
----
+1. Create a database and import the structure:
+   ```bash
+   mysql -u USER -p DATABASE < database/schema.sql
+   ```
+2. **Local (XAMPP):** the local database settings are in `config/config.php`.
+   **Production:** create the git-ignored credentials file:
+   ```bash
+   cp config/secrets.example.php config/secrets.php
+   ```
+3. Make `uploads/` writable and open the site.
 
-## Requirements
+Deploying to Hostinger: see [docs/HOSTINGER_DEPLOY.md](docs/HOSTINGER_DEPLOY.md).
 
-- XAMPP (or equivalent) with:
-  - PHP 8.0+
-  - MySQL / MariaDB
-  - Apache with `mod_rewrite` (optional)
-- Extensions: `pdo_mysql`, `mbstring`, `fileinfo`
-
----
-
-## Installation (XAMPP + phpMyAdmin)
-
-### 1. Place the project
-
-This project lives at:
+## Project structure
 
 ```
-/Applications/XAMPP/xamppfiles/htdocs/menu_cu
+├── admin/       Admin panel (categories, items, settings)
+├── api/         AJAX endpoints (items, language)
+├── assets/      CSS, JS, images
+├── config/      App + database configuration
+├── core/        Bootstrap, database, helpers
+├── database/    schema.sql
+├── lang/        en.php · ar.php
+├── models/      Data models
+├── index.php    Language welcome screen
+└── menu.php     Public menu
 ```
 
-Start **Apache** and **MySQL** from the XAMPP control panel.
-
-### 2. Import the database
-
-1. Open [http://localhost/phpmyadmin](http://localhost/phpmyadmin)
-2. Click **Import**
-3. Choose `database/watermelon_lab.sql`
-4. Click **Go**
-
-This creates the `watermelon_lab` database, tables, sample menu, and default admin user.
-
-### 3. Configure database credentials (if needed)
-
-Edit `config/config.php`:
-
-```php
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'watermelon_lab');
-define('DB_USER', 'root');
-define('DB_PASS', '');          // default XAMPP password is empty
-define('BASE_URL', '/menu_cu'); // change if folder name differs
-```
-
-### 4. Open the menu
-
-- Public menu: [http://localhost/menu_cu/](http://localhost/menu_cu/)
-- Admin panel: [http://localhost/menu_cu/admin/login.php](http://localhost/menu_cu/admin/login.php)
-
-### Default admin login
-
-| Field    | Value     |
-|----------|-----------|
-| Username | `admin`   |
-| Password | `admin123`|
-
-**Change this password after first login** (update via phpMyAdmin or a future password page).
-
 ---
 
-## Brand Colors
-
-| Role            | Hex       |
-|-----------------|-----------|
-| Primary Green   | `#226F54` |
-| Watermelon Red  | `#D33C3C` |
-| Soft Background | `#E2E7D8` |
-| Dark Brown      | `#43291F` |
-| White           | `#FFFFFF` |
-
-Colors can also be adjusted from **Admin → Settings**.
-
----
-
-## Usage Notes
-
-### Public menu
-1. Choose language on first visit
-2. Browse categories or search instantly
-3. Switch language anytime from the header chip
-
-### Admin
-1. Manage categories (EN/AR names, order, status)
-2. Manage items (descriptions, price, order, status)
-3. Update cafe identity, social links, and welcome messages
-
-Prices are displayed in **IQD**.
-
----
-
-## Security Practices
-
-- PDO prepared statements for all queries
-- `password_hash` / `password_verify` for admin auth
-- CSRF tokens on admin forms
-- `htmlspecialchars` output escaping
-- Session regeneration on login
-- Upload MIME + size validation
-- Sensitive directories blocked via `.htaccess`
-- No PHP execution in `/uploads`
-
----
-
-## Troubleshooting
-
-**Blank page / DB error**  
-Confirm MySQL is running and `watermelon_lab` was imported. Check credentials in `config/config.php`.
-
-**Wrong asset paths**  
-Update `BASE_URL` to match your folder name under `htdocs`.
-
-**Logo upload fails**  
-Ensure `uploads/` is writable by Apache (`chmod 755` or `775`).
-
-**Arabic looks wrong**  
-Database and tables must use `utf8mb4`. The SQL file already sets this.
-
----
-
-## Tech Stack
-
-- PHP 8+ (OOP models, MVC-like structure)
-- MySQL
-- HTML5 / CSS3 / Vanilla JavaScript
-- AJAX (`fetch`) for search & filtering
-
-Built for Watermelon Lab — cute, cozy, premium.
+<div align="center">
+Built by <a href="https://github.com/BreenAhmed">Breen</a> · <a href="https://www.brezzo.co">Brezzo</a>
+</div>
