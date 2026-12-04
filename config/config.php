@@ -24,12 +24,13 @@ if ($isLocal) {
     define('DB_USER', 'root');
     define('DB_PASS', '');
 } else {
-    // Hostinger production — cumenu.com
+    // Hostinger production — credentials come from config/secrets.php (git-ignored)
+    $secrets = is_file(__DIR__ . '/secrets.php') ? require __DIR__ . '/secrets.php' : [];
     define('BASE_URL', '');
-    define('DB_HOST', 'localhost');
-    define('DB_NAME', 'u100517965_cumenu');
-    define('DB_USER', 'u100517965_cumenu');
-    define('DB_PASS', 'Brezzo#0751');
+    define('DB_HOST', $secrets['DB_HOST'] ?? getenv('DB_HOST') ?: 'localhost');
+    define('DB_NAME', $secrets['DB_NAME'] ?? getenv('DB_NAME') ?: '');
+    define('DB_USER', $secrets['DB_USER'] ?? getenv('DB_USER') ?: '');
+    define('DB_PASS', $secrets['DB_PASS'] ?? getenv('DB_PASS') ?: '');
 }
 
 define('DB_CHARSET', 'utf8mb4');
