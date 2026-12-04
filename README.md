@@ -82,5 +82,5 @@ Deploying to Hostinger: see [docs/HOSTINGER_DEPLOY.md](docs/HOSTINGER_DEPLOY.md)
 ---
 
 <div align="center">
-Built by <a href="https://github.com/BreenAhmed">Breen</a> · <a href="https://www.brezzo.co">Brezzo</a>
+Built by <a href="https://github.com/BreenAhmed">Breen</a>
 </div>
